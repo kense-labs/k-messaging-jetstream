@@ -1,0 +1,8 @@
+{
+  "scope": "NATS JetStream 持久拉取消费者批控：约束 max_ack_pending 未确认限额、流序列边界与截止时间检查。",
+  "domain": "待确认数、未确认上限、流剩余条数、请求批量大小与超时状态组合。",
+  "mutant": [
+    "free_slots <= 0",
+    "free_slots < 0"
+  ]
+}
