@@ -21,5 +21,12 @@ fn main() {
     c.ack_pending -= 2;
     let r3 = messaging_jetstream::fetch_batch(c, 5, false);
     assert(r3.ok && r3.fetched == 2 && c.delivered_seq == 7);
+    // diagnostic coverage
+    assert(messaging_jetstream::jetstream_diagnostic(0) == "ok");
+    assert(messaging_jetstream::jetstream_diagnostic(1) == "invalid_batch_or_timeout");
+    assert(messaging_jetstream::jetstream_diagnostic(2) == "max_ack_pending_reached");
+    assert(messaging_jetstream::jetstream_diagnostic(3) == "fetch_request_expired");
+    assert(messaging_jetstream::jetstream_diagnostic(99) == "unknown_jetstream_error");
+    assert(messaging_jetstream::jetstream_diagnostic(-1) == "unknown_jetstream_error");
     print("E2E OK");
 }
