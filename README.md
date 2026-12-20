@@ -1,6 +1,6 @@
 # k-messaging-jetstream
 
-K0566 · 持久消息流 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0566 · 持久消息流 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 NATS JetStream 持久拉取消费者批控：约束 max_ack_pending 未确认限额、流序列边界与截止时间检查。
 
@@ -11,7 +11,7 @@ NATS JetStream 持久拉取消费者批控：约束 max_ack_pending 未确认限
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_jetstream;`：
 
 ```sh
-k add kense-labs/k-messaging-jetstream --version "^0.1.0"
+k add kense-labs/k-messaging-jetstream --version "^0.1.1"
 k lock
 k audit
 ```
