@@ -1,6 +1,6 @@
 namespace messaging_jetstream;
 import std;
-import .internal.core;
+import .internal.messaging_jetstream_core;
 
 struct PullConsumer {
     stream_last_seq: i64 = 0,
@@ -42,7 +42,7 @@ fn fetch_batch(st: PullConsumer&, batch_req: i64, expired: bool) -> BatchFetch {
         return BatchFetch { ok: false, rc: 2, ack_pending: st.ack_pending, delivered_seq: st.delivered_seq, .. };
     }
     let avail = st.stream_last_seq - st.delivered_seq;
-    let take = core::min3(batch_req, free_slots, avail);
+    let take = messaging_jetstream_core::min3(batch_req, free_slots, avail);
     st.delivered_seq += take;
     st.ack_pending += take;
     return BatchFetch { ok: true, rc: 0, fetched: take, ack_pending: st.ack_pending, delivered_seq: st.delivered_seq };

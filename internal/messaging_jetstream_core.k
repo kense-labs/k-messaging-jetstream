@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_jetstream_core;
 import std;
 
 fn min3(a: i64, b: i64, c: i64) -> i64 {

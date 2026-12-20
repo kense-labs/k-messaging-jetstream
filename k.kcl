@@ -1,6 +1,6 @@
 package {
     name = "messaging_jetstream"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0566 K 持久消息流 (网络服务 / 消息系统)"
